@@ -166,3 +166,9 @@ tauri-build = { version = "2", features = [] }
 [lib]
 name = "idlewild_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+
+# tao 0.35.3 with one line changed: the scene configuration it returns to UIKit
+# was already released, so the iPad app could segfault at launch. Upstream has
+# the same fix; drop this and `vendor/tao` once Tauri uses a tao that has it.
+[patch.crates-io]
+tao = { path = "vendor/tao" }
